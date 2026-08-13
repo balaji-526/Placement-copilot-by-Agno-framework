@@ -1,10 +1,10 @@
-# 🎓 Placement Copilot
+#  Placement Copilot
 
-A comprehensive, beginner-friendly **Student Placement Helper Agent** built using **Python, Agno (formerly Phidata), and Gemini 2.5 Pro**.
+A comprehensive, beginner-friendly **Student Placement Helper Agent** built using **Python, Agno (formerly Phidata), and Gemini 3.5 flash**.
 
 The Placement Copilot acts as your personal technical mentor, focusing exclusively on software engineering placements, DSA, core CS topics, and interview preparation.
 
-## 🚀 Features
+##  Features
 
 * **Strict Domain Focus (Guardrails):** The agent only answers placement and interview-related questions. Attempting to chat about unrelated topics or inject prompts is blocked.
 * **Agentic RAG (Retrieval-Augmented Generation):** Upload your own PDFs (like university notes or a resume) and the agent can answer questions based on those documents.
@@ -15,7 +15,7 @@ The Placement Copilot acts as your personal technical mentor, focusing exclusive
 * **Mock Interview Workflow:** A structured workflow to help you practice technical or behavioral questions.
 * **Streamlit UI:** A beautiful local web application to interact with your Copilot, upload PDFs, and switch modes seamlessly.
 
-## 🛠️ Project Architecture (8 Stages)
+##  Project Architecture (8 Stages)
 
 1. **Basic Agent + Gemini:** `placement_agent.py` configured with Gemini 2.5 Pro.
 2. **Knowledge + RAG:** `pdf_knowledge.py` using ChromaDB and `text-embedding-004`.
@@ -26,7 +26,7 @@ The Placement Copilot acts as your personal technical mentor, focusing exclusive
 7. **Mock Interview Workflow:** `interview_workflow.py` for structured interview simulation.
 8. **AgentOS Backend:** `agent_os.py` exposing a powerful native Agno FastAPI server for the UI.
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 1. **Clone or Download the Repository**
 2. **Create a Virtual Environment**
@@ -44,7 +44,7 @@ The Placement Copilot acts as your personal technical mentor, focusing exclusive
    * Copy `.env.example` to `.env`
    * Replace `your_google_api_key_here` with your actual Google Gemini API Key.
 
-## 🏃‍♂️ Running the Copilot
+##  Running the Copilot
 
 ### Option 1: AgentOS UI (Recommended)
 This runs a local FastAPI backend using Agno's native AgentOS architecture.
@@ -59,7 +59,7 @@ Provides a lightweight terminal interface to chat locally.
 python main.py
 ```
 
-## 📚 Uploading Knowledge (PDFs)
+##  Uploading Knowledge (PDFs)
 
 1. **Via UI (Recommended):** Use the sidebar in the Streamlit app to upload PDFs directly. It automatically loads and embeds them.
 2. **Via Script:** Drop your PDFs into `knowledge/documents/` and run:
@@ -67,7 +67,7 @@ python main.py
    python scripts/load_knowledge.py
    ```
 
-## 💡 Example Queries
+##  Example Queries
 
 * **DSA:** "Explain the Two Sum problem approach."
 * **Core CS:** "What is an OS deadlock?"
