@@ -1,0 +1,25 @@
+# ============================================================
+# Placement Copilot - Python Dependencies
+# ============================================================
+# Core framework
+agno                    # Agno AI agent framework
+
+# Google Gemini (LLM + Embeddings)
+google-genai            # Google Generative AI SDK
+
+# Vector database for RAG
+chromadb                # ChromaDB vector store
+
+# Data validation
+pydantic                # Type-safe data models
+
+# Database
+sqlalchemy              # SQL toolkit (used by Agno's SqliteDb)
+
+# Environment variables
+python-dotenv           # Load .env files
+
+# Web framework & server
+fastapi
+uvicorn
+

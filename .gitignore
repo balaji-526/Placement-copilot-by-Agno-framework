@@ -1,0 +1,47 @@
+# ============================================================
+# Placement Copilot - .gitignore
+# ============================================================
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ── Virtual Environment ──
+venv/
+.venv/
+env/
+
+# ── Environment Variables (SECRETS - never commit!) ──
+.env
+
+# ── Database Files (generated at runtime) ──
+database/*.db
+
+# ── ChromaDB Vector Store (generated at runtime) ──
+knowledge/vector_db/
+
+# ── User-uploaded PDFs (personal data) ──
+knowledge/documents/*.pdf
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS Files ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Distribution / Packaging ──
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── Diagnostic scripts (not part of core project) ──
+scripts/check_kb.py
