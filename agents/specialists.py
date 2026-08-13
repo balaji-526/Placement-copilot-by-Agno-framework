@@ -1,23 +1,3 @@
-"""
-============================================================
-STAGE 5: Specialist Agents
-============================================================
-
-🧠 CONCEPT: Why Specialist Agents?
-───────────────────────────────────
-A single general-purpose agent (like our Placement Copilot so far)
-can do a bit of everything, but it's not a master of anything.
-
-By creating SPECIALIST agents, we can give each one:
-  1. A hyper-focused system prompt (instructions)
-  2. Specific tools (e.g., a code execution tool for the DSA agent)
-  3. A tailored personality
-
-This makes the overall system much more capable. Later in Stage 6,
-we'll combine these into an Agent Team.
-============================================================
-"""
-
 from agno.agent import Agent
 from agno.models.google import Gemini
 from knowledge.pdf_knowledge import get_knowledge_base

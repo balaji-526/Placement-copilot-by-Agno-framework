@@ -1,47 +1,29 @@
-"""
-============================================================
-STAGE 2: Knowledge Loading Script
-============================================================
 
-This script loads all PDFs from knowledge/documents/ into ChromaDB.
+# Usage:
+#     python scripts/load_knowledge.py
 
-Usage:
-    python scripts/load_knowledge.py
+# What happens when you run this:
+#   1. Scans knowledge/documents/ for PDF files
+#   2. For each PDF:
+#      a. Extracts text using PDFReader
+#      b. Splits text into chunks (~500 characters each)
+#      c. Converts each chunk to a 384-dim vector via SentenceTransformerEmbedder
+#      d. Stores the vector + original text in ChromaDB
+#   3. ChromaDB saves everything to knowledge/vector_db/
 
-What happens when you run this:
-  1. Scans knowledge/documents/ for PDF files
-  2. For each PDF:
-     a. Extracts text using PDFReader
-     b. Splits text into chunks (~500 characters each)
-     c. Converts each chunk to a 384-dim vector via SentenceTransformerEmbedder
-     d. Stores the vector + original text in ChromaDB
-  3. ChromaDB saves everything to knowledge/vector_db/
-
-After running this script, the agent can search your PDFs
-to answer questions using RAG.
-
-NOTE: You only need to run this once per PDF. If you add new
-PDFs, run it again — it will only process new/changed documents
-(thanks to `recreate=False`).
-============================================================
-"""
 
 import os
 import sys
 
-# ── Fix Windows terminal encoding ──
+
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
 
-# ── Ensure we can import from project root ──
-# When running `python scripts/load_knowledge.py`, Python's
-# working directory might not include the project root.
-# We add it explicitly so imports like `knowledge.pdf_knowledge` work.
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
-# ── Load environment variables ──
+
 from dotenv import load_dotenv
 load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
 
@@ -83,15 +65,6 @@ def main():
 
     kb = get_knowledge_base()
 
-    # `insert()` processes all PDFs in the configured path:
-    #   1. Extract text from each PDF
-    #   2. Chunk the text
-    #   3. Generate embeddings via Gemini
-    #   4. Store in ChromaDB
-    #
-    # `upsert=True` means:
-    #   - If a document already exists, UPDATE it
-    #   - Prevents duplicate entries
     kb.insert(path=DOCUMENTS_PATH, upsert=True)
 
     print()

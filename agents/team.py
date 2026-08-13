@@ -1,34 +1,3 @@
-"""
-============================================================
-STAGE 6: Agent Team (Multi-Agent Routing)
-============================================================
-
-🧠 CONCEPT: What is an Agent Team?
-───────────────────────────────────
-An Agent Team combines multiple specialized agents into a single
-interface. Instead of the user having to guess which agent to talk
-to, they talk to the "Team Leader".
-
-The Team Leader analyzes the user's question and ROUTE it to the
-best specialist for the job.
-
-  User: "How do I solve the Two Sum problem?"
-    ↓
-  [Team Leader] "This is a coding question. I'll route this to the DSA Expert."
-    ↓
-  [DSA Expert] answers the question.
-
-🧠 CONCEPT: Agent Teams in Agno
-──────────────────────────────────
-Agno provides the `Agent` class to act as a team leader.
-You pass the specialists in the `team` parameter.
-
-We will configure our team leader to use `get_placement_agent()`
-(our original agent with RAG, memory, and guardrails) and provide
-the specialists we created in Stage 5.
-============================================================
-"""
-
 from agno.agent import Agent
 from agno.team import Team
 from agno.models.google import Gemini
