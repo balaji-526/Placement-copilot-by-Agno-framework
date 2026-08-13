@@ -1,6 +1,6 @@
 #  Placement Copilot
 
-A comprehensive, beginner-friendly **Student Placement Helper Agent** built using **Python, Agno (formerly Phidata), and Gemini 2.5 Pro**.
+A comprehensive, beginner-friendly **Student Placement Helper Agent** built using **Python, Agno (formerly Phidata), and Gemini 3.5 flash**.
 
 The Placement Copilot acts as your personal technical mentor, focusing exclusively on software engineering placements, DSA, core CS topics, and interview preparation.
 
