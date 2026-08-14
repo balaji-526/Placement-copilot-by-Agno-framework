@@ -36,8 +36,5 @@ knowledge_base = Knowledge(
 )
 
 def get_knowledge_base() -> Knowledge:
-    """
-    Returns the configured Knowledge Base that points to our local
-    documents folder and uses ChromaDb for vector storage.
-    """
+   
     return knowledge_base

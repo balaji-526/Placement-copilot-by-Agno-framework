@@ -2,9 +2,9 @@ from agno.agent import Agent
 from agno.models.google import Gemini
 from knowledge.pdf_knowledge import get_knowledge_base
 
-# ──────────────────────────────────────────────────────────
+
 # DSA & CODING SPECIALIST
-# ──────────────────────────────────────────────────────────
+
 dsa_agent = Agent(
     name="DSA & Coding Expert",
     model=Gemini(id="gemini-3.5-flash-lite"),

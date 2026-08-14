@@ -70,8 +70,7 @@ def main():
     print()
     print("✅ Knowledge base loaded successfully!")
     print()
-    print("Your agent can now answer questions using these documents.")
-    print("Try: 'Explain normalization according to my notes'")
+    print("Agent can now answer questions using these documents.")
     print("=" * 60)
 
 

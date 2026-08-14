@@ -43,12 +43,11 @@ class PromptInjectionGuardrail(BaseGuardrail):
                 )
 
     async def async_check(self, run_input: Union[RunInput, TeamRunInput]) -> None:
-        """Async version — delegates to sync check."""
+    
         self.check(run_input)
 
 class PIIDetectionGuardrail(BaseGuardrail):
-    """Detects and blocks messages containing sensitive personal information."""
-
+  
     PII_PATTERNS = {
         "SSN (Social Security Number)": r"\b\d{3}-\d{2}-\d{4}\b",
         "Credit Card Number": r"\b(?:\d{4}[-\s]?){3}\d{4}\b",
@@ -57,12 +56,7 @@ class PIIDetectionGuardrail(BaseGuardrail):
     }
 
     def check(self, run_input: Union[RunInput, TeamRunInput]) -> None:
-        """
-        Check if the input contains PII patterns.
-
-        Raises:
-            InputCheckError: If PII is detected
-        """
+      
         input_text = run_input.input_content_string()
         for pii_type, pattern in self.PII_PATTERNS.items():
             if re.search(pattern, input_text):
@@ -75,12 +69,11 @@ class PIIDetectionGuardrail(BaseGuardrail):
                 )
 
     async def async_check(self, run_input: Union[RunInput, TeamRunInput]) -> None:
-        """Async version — delegates to sync check."""
+       
         self.check(run_input)
 
 
 class PlacementDomainGuardrail(BaseGuardrail):
-    """Ensures questions are related to placement preparation."""
 
     
     PLACEMENT_KEYWORDS = {
@@ -127,17 +120,7 @@ class PlacementDomainGuardrail(BaseGuardrail):
     MIN_LENGTH_FOR_CHECK = 10
 
     def check(self, run_input: Union[RunInput, TeamRunInput]) -> None:
-        """
-        Check if the message is placement-related.
-
-        Strategy:
-        1. Very short messages (< 10 chars) → allow (greetings, "yes", "ok")
-        2. Check if ANY placement keyword exists in the message
-        3. If no keywords found → reject with a polite message
-
-        Raises:
-            InputCheckError: If the message is clearly off-topic
-        """
+       
         input_text = run_input.input_content_string()
 
         # Allow short messages (greetings, confirmations)
@@ -146,10 +129,10 @@ class PlacementDomainGuardrail(BaseGuardrail):
 
         text_lower = input_text.lower()
 
-        # Check if any placement keyword is in the message
+       
         for keyword in self.PLACEMENT_KEYWORDS:
             if keyword in text_lower:
-                return  # Found a relevant keyword, allow the message
+                return  
 
         # No keywords found — likely off-topic
         raise InputCheckError(
@@ -159,7 +142,7 @@ class PlacementDomainGuardrail(BaseGuardrail):
         )
 
     async def async_check(self, run_input: Union[RunInput, TeamRunInput]) -> None:
-        """Async version — delegates to sync check."""
+       
         self.check(run_input)
 
 

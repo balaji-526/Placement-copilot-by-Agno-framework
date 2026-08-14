@@ -1,20 +1,12 @@
 from agno.agent import Agent
 from agno.team import Team
 from agno.models.google import Gemini
-
 from agents.placement_agent import get_placement_agent
 from agents.specialists import get_specialist_agents
 from database.storage import get_storage
 
 def get_placement_team() -> Team:
-    """
-    Creates and returns the Placement Agent Team.
     
-    The team leader is based on our existing Placement Copilot,
-    but it now has the ability to delegate tasks to specialists.
-    """
-    
-    # We use our fully configured placement agent as the base for the leader
     leader_agent = get_placement_agent()
     
     team = Team(
@@ -32,7 +24,6 @@ def get_placement_team() -> Team:
         ],
         members=get_specialist_agents(),
         
-        # We also want the team leader to have access to memory!
         db=get_storage(),
         add_history_to_context=True,
         num_history_runs=5,
